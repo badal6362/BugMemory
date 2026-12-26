@@ -1,0 +1,114 @@
+/* BugMemory Design Tokens — High-Tech Cyber-Observability & Precision IDE Theme */
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #05070B;
+  --bg-sidebar: #080B10;
+  --bg-surface: #0C1017;
+  --bg-elevated: #121822;
+  --bg-inset: #030508;
+
+  --border-subtle: #1B2330;
+  --border-strong: #2C3748;
+  --border-focus: #38BDF8;
+
+  --text-primary: #F0F6FC;
+  --text-secondary: #8B949E;
+  --text-muted: #6E7781;
+
+  /* Precision Cyan = active focus & primary action */
+  --accent-primary: #38BDF8;
+  --accent-primary-hover: #7DD3FC;
+  --accent-primary-fg: #030712;
+
+  /* Telemetry Emerald = verified evidence */
+  --status-verified-bg: rgba(16, 185, 129, 0.11);
+  --status-verified-fg: #34D399;
+  --status-verified-border: rgba(16, 185, 129, 0.45);
+
+  /* Signal Amber = stale fix / caution */
+  --status-warn-bg: rgba(245, 158, 11, 0.11);
+  --status-warn-fg: #FBBF24;
+  --status-warn-border: rgba(245, 158, 11, 0.45);
+
+  /* Verifier Violet = AI grounded explanation & redaction */
+  --ai-violet-bg: rgba(167, 139, 250, 0.08);
+  --ai-violet-fg: #C4B5FD;
+  --ai-violet-border: rgba(167, 139, 250, 0.38);
+
+  --redact-chip-bg: rgba(167, 139, 250, 0.16);
+  --redact-chip-fg: #DDD6FE;
+  --redact-chip-border: rgba(167, 139, 250, 0.5);
+
+  /* Critical Crimson = error / suppressed link */
+  --status-danger-bg: rgba(244, 63, 94, 0.12);
+  --status-danger-fg: #FB7185;
+  --status-danger-border: rgba(244, 63, 94, 0.48);
+
+  --diff-add-bg: rgba(16, 185, 129, 0.14);
+  --diff-add-fg: #34D399;
+  --diff-del-bg: rgba(244, 63, 94, 0.14);
+  --diff-del-fg: #FB7185;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F3F5F8;
+  --bg-sidebar: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EAEFF5;
+  --bg-inset: #F7F9FB;
+
+  --border-subtle: #D0D7DE;
+  --border-strong: #8C959F;
+  --border-focus: #0284C7;
+
+  --text-primary: #0D1117;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+
+  --accent-primary: #0284C7;
+  --accent-primary-hover: #0369A1;
+  --accent-primary-fg: #FFFFFF;
+
+  --status-verified-bg: #ECFDF5;
+  --status-verified-fg: #047857;
+  --status-verified-border: rgba(4, 120, 87, 0.4);
+
+  --status-warn-bg: #FFFBEB;
+  --status-warn-fg: #B45309;
+  --status-warn-border: rgba(180, 83, 9, 0.4);
+
+  --ai-violet-bg: #F5F3FF;
+  --ai-violet-fg: #6D28D9;
+  --ai-violet-border: #C4B5FD;
+
+  --redact-chip-bg: #F5F3FF;
+  --redact-chip-fg: #5B21B6;
+  --redact-chip-border: #C4B5FD;
+
+  --status-danger-bg: #FFF1F2;
+  --status-danger-fg: #BE123C;
+  --status-danger-border: rgba(190, 18, 60, 0.4);
+
+  --diff-add-bg: #ECFDF5;
+  --diff-add-fg: #047857;
+  --diff-del-bg: #FFF1F2;
+  --diff-del-fg: #BE123C;
+}
+
+:root {
+  --font-display: "Space Grotesk", "IBM Plex Sans", -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 2px;
+}
