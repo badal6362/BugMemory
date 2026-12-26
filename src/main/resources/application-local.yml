@@ -1,0 +1,20 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration
+      - org.springframework.boot.jdbc.autoconfigure.JdbcTemplateAutoConfiguration
+      - org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
+  ai:
+    model:
+      chat: none
+      embedding: none
+
+bugmemory:
+  security:
+    admin-username: ${BUGMEMORY_ADMIN_USER:admin}
+    admin-password: ${BUGMEMORY_ADMIN_PASSWORD:demo-admin-pass}
+    rls-enabled: false
+  search:
+    min-rrf-score: 0.012
+    reranker-enabled: true

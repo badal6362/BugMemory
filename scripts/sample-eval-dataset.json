@@ -1,0 +1,15 @@
+{
+  "repository": "acme/payments",
+  "cases": [
+    {
+      "caseId": "bug-npe-billing-card",
+      "repository": "acme/payments",
+      "stackTrace": "java.lang.NullPointerException: Cannot invoke \"Card.lastFour()\" because \"card\" is null\n\tat com.acme.payments.BillingService.charge(BillingService.java:84)",
+      "excludeBugDocumentId": 101,
+      "excludeIssueId": 501,
+      "excludeCommitSha": "deadbeef101",
+      "expectedCommitShas": ["cafebabe001"],
+      "expectedFiles": ["src/main/java/com/acme/payments/BillingService.java"]
+    }
+  ]
+}
