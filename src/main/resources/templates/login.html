@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugMemory — Sign In</title>
+    <link rel="stylesheet" th:href="@{/css/bugmemory.css}" href="/css/bugmemory.css">
+</head>
+<body class="bm-auth-body">
+<main class="bm-auth-shell">
+    <div class="bm-auth-brand">
+        <span class="bm-logo-mark bm-logo-mark-lg" aria-hidden="true">BM</span>
+        <div>
+            <h1 class="bm-auth-title">BUGMEMORY // SIGN IN</h1>
+            <p class="bm-auth-subtitle">Deterministic Stack-Trace Memory &amp; Verified Retrieval</p>
+        </div>
+    </div>
+
+    <section class="bm-auth-card" aria-label="Sign in credentials">
+        <div th:if="${param.error}" class="bm-alert bm-alert-danger" role="alert">
+            Invalid username or password. Access attempts are audited without logging secrets.
+        </div>
+        <div th:if="${param.logout}" class="bm-alert bm-alert-info" role="status">
+            You have been signed out cleanly.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="bm-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <div class="bm-field">
+                <label for="username" class="bm-label">Username</label>
+                <input id="username"
+                       name="username"
+                       type="text"
+                       class="bm-input mono"
+                       autocomplete="username"
+                       required
+                       autofocus
+                       placeholder="e.g. alice or admin">
+            </div>
+
+            <div class="bm-field">
+                <label for="password" class="bm-label">Password</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       class="bm-input mono"
+                       autocomplete="current-password"
+                       required
+                       placeholder="Enter password">
+            </div>
+
+            <button type="submit" class="bm-btn bm-btn-primary bm-btn-full">
+                Sign In to Workspace
+            </button>
+        </form>
+
+        <div class="bm-auth-foot">
+            <span class="bm-muted bm-text-xs">New developer?</span>
+            <a th:href="@{/register}" href="/register" class="bm-text-xs mono">Create Account &rarr;</a>
+        </div>
+    </section>
+
+    <footer class="bm-auth-foot">
+        <span class="bm-pill bm-pill-ok">Tenant RLS Active</span>
+        <span class="bm-pill">CSP Strict</span>
+        <span class="bm-pill">Citation Gate</span>
+    </footer>
+</main>
+</body>
+</html>

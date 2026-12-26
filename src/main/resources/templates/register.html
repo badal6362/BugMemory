@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugMemory — Create Account</title>
+    <link rel="stylesheet" th:href="@{/css/bugmemory.css}" href="/css/bugmemory.css">
+</head>
+<body class="bm-auth-body">
+<main class="bm-auth-shell">
+    <div class="bm-auth-brand">
+        <span class="bm-logo-mark bm-logo-mark-lg" aria-hidden="true">BM</span>
+        <div>
+            <h1 class="bm-auth-title">BUGMEMORY // CREATE ACCOUNT</h1>
+            <p class="bm-auth-subtitle">Provision Developer Account (ROLE_USER &middot; Tenant #1)</p>
+        </div>
+    </div>
+
+    <section class="bm-auth-card" aria-label="Account registration">
+        <div th:if="${registerError}" class="bm-alert bm-alert-danger" role="alert">
+            <span th:text="${registerError}">Registration validation error</span>
+        </div>
+
+        <form th:action="@{/register}" method="post" class="bm-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <div class="bm-field">
+                <label for="reg-username" class="bm-label">Username (3-32 chars: letters, digits, ., -, _)</label>
+                <input id="reg-username"
+                       name="username"
+                       type="text"
+                       class="bm-input mono"
+                       autocomplete="username"
+                       required
+                       autofocus
+                       minlength="3"
+                       maxlength="32"
+                       th:value="${username}"
+                       placeholder="e.g. dev.engineer">
+            </div>
+
+            <div class="bm-field">
+                <label for="reg-password" class="bm-label">Password (minimum 8 characters)</label>
+                <input id="reg-password"
+                       name="password"
+                       type="password"
+                       class="bm-input mono"
+                       autocomplete="new-password"
+                       required
+                       minlength="8"
+                       maxlength="128"
+                       placeholder="Minimum 8 characters">
+            </div>
+
+            <div class="bm-field">
+                <label for="reg-confirm" class="bm-label">Confirm Password</label>
+                <input id="reg-confirm"
+                       name="confirmPassword"
+                       type="password"
+                       class="bm-input mono"
+                       autocomplete="new-password"
+                       required
+                       minlength="8"
+                       maxlength="128"
+                       placeholder="Re-enter password">
+            </div>
+
+            <button type="submit" class="bm-btn bm-btn-primary bm-btn-full">
+                Create Account &amp; Enter Workspace
+            </button>
+        </form>
+
+        <div class="bm-auth-foot">
+            <span class="bm-muted bm-text-xs">Already registered?</span>
+            <a th:href="@{/login}" href="/login" class="bm-text-xs mono">Sign In &rarr;</a>
+        </div>
+    </section>
+
+    <footer class="bm-auth-foot">
+        <span class="bm-pill bm-pill-ok">BCrypt Hardened</span>
+        <span class="bm-pill">CSP Strict</span>
+        <span class="bm-pill">Least-Privilege USER</span>
+    </footer>
+</main>
+</body>
+</html>
