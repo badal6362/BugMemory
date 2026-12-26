@@ -14,7 +14,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { bugMemoryApi } from "@/api/client";
-import { SAMPLE_JAVA_TRACE } from "@/api/mockFixtures";
+import { SAMPLE_JAVA_TRACE } from "@/lib/sampleTraces";
 import type { EvaluationReportDto, IngestionJobSummaryDto, PreviewParseResponse } from "@/api/types";
 import { scanAndRedactInput } from "@/lib/security";
 import { useSession } from "@/context/SessionContext";

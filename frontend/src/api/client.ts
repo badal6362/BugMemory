@@ -14,33 +14,23 @@ import {
   type SearchResponseDto,
   type VerifiedExplanationResultDto,
 } from "./types";
-import {
-  MOCK_ADMIN_OVERVIEW,
-  MOCK_BUG_SUMMARIES,
-  MOCK_REPOS,
-  MOCK_USER_ADMIN,
-  MOCK_USER_DEV,
-  mockBugDetail,
-  mockEvaluateReport,
-  mockFeedbackSubmit,
-  mockQueueIngest,
-  mockSearchResponse,
-  mockVerifiedExplanation,
-} from "./mockFixtures";
 import { isSafeCommitUrl, parseJavaTraceClient, scanAndRedactInput } from "@/lib/security";
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-let mockSessionUser: AuthUser | null = MOCK_USER_ADMIN;
+const DEFAULT_MOCK_ADMIN: AuthUser = {
+  username: "admin",
+  tenantId: 1,
+  role: "ADMIN",
+  sessionExpiresInSeconds: 1800,
+};
+
+let mockSessionUser: AuthUser | null = DEFAULT_MOCK_ADMIN;
 let mockFeedbackVotes = 0;
 const mockRegisteredUsers = new Map<string, { username: string; password: string }>();
 
 export function isMockModeEnabled(): boolean {
-  const flag = import.meta.env.VITE_USE_MOCK_API;
-  if (flag === "false") {
-    return false;
-  }
-  return true;
+  return import.meta.env.VITE_USE_MOCK_API !== "false";
 }
 
 export function setMockSessionUser(user: AuthUser | null): void {
@@ -49,7 +39,7 @@ export function setMockSessionUser(user: AuthUser | null): void {
 
 export function resetMockCounters(): void {
   mockFeedbackVotes = 0;
-  mockSessionUser = MOCK_USER_ADMIN;
+  mockSessionUser = DEFAULT_MOCK_ADMIN;
   mockRegisteredUsers.clear();
 }
 
@@ -198,7 +188,8 @@ export const bugMemoryApi = {
   },
 
   async login(username: string, password: string): Promise<AuthUser> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { MOCK_USER_ADMIN, MOCK_USER_DEV } = await import("./mockFixtures");
       await delay(60);
       if (!password.trim()) {
         throw new ApiHttpError("Invalid username or password", 401);
@@ -222,7 +213,8 @@ export const bugMemoryApi = {
   },
 
   async register(username: string, password: string): Promise<AuthUser> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { MOCK_USER_DEV } = await import("./mockFixtures");
       await delay(80);
       const clean = username.trim();
       if (!/^[A-Za-z0-9_.-]{3,32}$/.test(clean)) {
@@ -246,7 +238,7 @@ export const bugMemoryApi = {
   },
 
   async logout(): Promise<void> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
       mockSessionUser = null;
       return;
     }
@@ -254,7 +246,8 @@ export const bugMemoryApi = {
   },
 
   async listRepos(): Promise<RepoSummary[]> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { MOCK_REPOS } = await import("./mockFixtures");
       await delay(25);
       return MOCK_REPOS;
     }
@@ -262,7 +255,8 @@ export const bugMemoryApi = {
   },
 
   async listBugs(): Promise<BugSummaryDto[]> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { MOCK_BUG_SUMMARIES } = await import("./mockFixtures");
       await delay(25);
       return MOCK_BUG_SUMMARIES;
     }
@@ -301,7 +295,8 @@ export const bugMemoryApi = {
   },
 
   async search(req: SearchRequestDto): Promise<SearchResponseDto> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { mockSearchResponse } = await import("./mockFixtures");
       await delay(90);
       const lower = req.stackTrace.toLowerCase();
       if (lower.includes("simulate-429")) {
@@ -324,7 +319,8 @@ export const bugMemoryApi = {
   },
 
   async getBugDetail(bugRecordId: number): Promise<BugDetailDto> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { mockBugDetail } = await import("./mockFixtures");
       await delay(50);
       return mockBugDetail(bugRecordId);
     }
@@ -339,7 +335,8 @@ export const bugMemoryApi = {
     },
     signal?: AbortSignal
   ): Promise<void> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { mockVerifiedExplanation } = await import("./mockFixtures");
       callbacks.onProgress?.("Retrieving chunk evidence...");
       await delay(80);
       if (signal?.aborted) return;
@@ -417,7 +414,8 @@ export const bugMemoryApi = {
   },
 
   async submitFeedback(req: FeedbackRequestDto): Promise<FeedbackResponseDto> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { mockFeedbackSubmit } = await import("./mockFixtures");
       await delay(50);
       mockFeedbackVotes++;
       if (mockFeedbackVotes > 5) {
@@ -432,7 +430,8 @@ export const bugMemoryApi = {
   },
 
   async getAdminOverview(): Promise<AdminOverviewDto> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { MOCK_ADMIN_OVERVIEW } = await import("./mockFixtures");
       await delay(50);
       if (mockSessionUser?.role !== "ADMIN") {
         throw new ApiHttpError("Admin role required.", 403);
@@ -443,7 +442,8 @@ export const bugMemoryApi = {
   },
 
   async triggerIngest(repository: string, readOnlyToken?: string): Promise<IngestionJobSummaryDto> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { mockQueueIngest } = await import("./mockFixtures");
       await delay(70);
       if (mockSessionUser?.role !== "ADMIN") {
         throw new ApiHttpError("Admin role required.", 403);
@@ -457,7 +457,8 @@ export const bugMemoryApi = {
   },
 
   async runEvaluation(repository?: string): Promise<EvaluationReportDto> {
-    if (isMockModeEnabled()) {
+    if (import.meta.env.VITE_USE_MOCK_API !== "false") {
+      const { mockEvaluateReport } = await import("./mockFixtures");
       await delay(100);
       return mockEvaluateReport();
     }

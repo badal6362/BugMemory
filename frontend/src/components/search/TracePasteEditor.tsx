@@ -6,7 +6,7 @@ import {
   parseJavaTraceClient,
   scanAndRedactInput,
 } from "@/lib/security";
-import { SAMPLE_JAVA_TRACE } from "@/api/mockFixtures";
+import { SAMPLE_JAVA_TRACE } from "@/lib/sampleTraces";
 import { Button } from "@/components/ui/button";
 import { RepositorySelector } from "./RepositorySelector";
 import { AutoParseChipsBar } from "./AutoParseChipsBar";

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:spring": "tsc -b && vite build --mode spring --base=/app/ --outDir ../src/main/resources/static/app",
+    "build:spring": "tsc -b && vite build --mode spring --base=/app/ --outDir ../src/main/resources/static/app --emptyOutDir",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -37,10 +37,10 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.6",
-    "vitest": "^3.1.1"
+    "vitest": "^5.1.2"
   }
 }

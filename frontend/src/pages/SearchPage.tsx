@@ -2,7 +2,7 @@ import * as React from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { CheckCircle2, ChevronDown, ChevronRight, Crosshair, FileCode2, Loader2, Terminal, XCircle } from "lucide-react";
 import { bugMemoryApi } from "@/api/client";
-import { SAMPLE_JAVA_TRACE } from "@/api/mockFixtures";
+import { SAMPLE_JAVA_TRACE } from "@/lib/sampleTraces";
 import type { SearchResponseDto } from "@/api/types";
 import { scanAndRedactInput } from "@/lib/security";
 import { useSession } from "@/context/SessionContext";
