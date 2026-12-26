@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bugmemory_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  thymeleaf:
+    check-template-location: false
+  ai:
+    model:
+      chat: none
+      embedding: none
+
+bugmemory:
+  security:
+    rls-enabled: false
