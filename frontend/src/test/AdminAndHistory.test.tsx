@@ -65,7 +65,7 @@ describe("Admin Console & Opt-In History (Phase 7)", () => {
     expect(window.localStorage.length).toBe(0);
 
     // Search while opted in
-    await userEvent.click(screen.getByRole("link", { name: /^search & diagnose$/i }));
+    await userEvent.click(await screen.findByRole("link", { name: /^search & diagnose$/i }));
     await userEvent.click(await screen.findByRole("button", { name: /load sample trace/i }));
     await userEvent.click(screen.getByTestId("search-submit-btn"));
 
@@ -73,7 +73,7 @@ describe("Admin Console & Opt-In History (Phase 7)", () => {
       expect(screen.getByText(/Top 3 Evidence Matches/i)).toBeInTheDocument();
     });
 
-    await userEvent.click(screen.getByRole("link", { name: /history \(1\)/i }));
+    await userEvent.click(await screen.findByRole("link", { name: /history \(1\)/i }));
     expect(screen.getByTestId("history-entries-list")).toHaveTextContent(
       "NullPointerException|PricingService.applyDiscount|CartController.checkout"
     );

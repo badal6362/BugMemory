@@ -24,6 +24,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.DockerClientFactory;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.utility.DockerImageName;
 
 /**
@@ -56,7 +57,8 @@ class BugMemoryPostgresIntegrationTest {
                 .withExposedPorts(5432)
                 .withEnv("POSTGRES_DB", "bugmemory")
                 .withEnv("POSTGRES_USER", "bugmemory_owner")
-                .withEnv("POSTGRES_PASSWORD", "owner_pass");
+                .withEnv("POSTGRES_PASSWORD", "owner_pass")
+                .waitingFor(Wait.forLogMessage(".*database system is ready to accept connections.*\\s", 2));
         postgres.start();
 
         String jdbcUrl = "jdbc:postgresql://" + postgres.getHost() + ":" + postgres.getMappedPort(5432) + "/bugmemory";

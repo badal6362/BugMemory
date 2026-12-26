@@ -1,0 +1,17 @@
+title = "BugMemory Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist intentional synthetic test tokens used to verify secret redaction"
+paths = [
+  '''^src/test/''',
+  '''^frontend/src/test/''',
+  '''^frontend/tests/''',
+  '''^frontend/src/api/mockFixtures\.ts$''',
+  '''^src/main/resources/application-local\.yml$''',
+]
+regexes = [
+  '''ghp_(?:FakeSampleSecret|LeakedApiToken|FAKE|1234567890)[A-Za-z0-9]*''',
+]

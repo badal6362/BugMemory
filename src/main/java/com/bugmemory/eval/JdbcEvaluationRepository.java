@@ -38,7 +38,7 @@ public class JdbcEvaluationRepository implements EvaluationRepository {
                         WHERE br.tenant_id = ?
                           AND br.trace_signature IS NOT NULL
                           AND br.trace_signature <> ''
-                          AND (? IS NULL OR r.full_name = ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR r.full_name = ?)
                           AND (? OR EXISTS (
                               SELECT 1 FROM user_repo_access ura
                               WHERE ura.user_id = ? AND ura.repo_id = br.repo_id

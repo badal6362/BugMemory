@@ -68,8 +68,8 @@ public class JdbcSearchStore implements SearchStore {
                                COALESCE(c.id, 0) AS chunk_id, COALESCE(c.chunk_type, 'BUG_REPORT') AS chunk_type,
                                COALESCE(c.content_redacted, '') AS chunk_content,
                                CASE
-                                   WHEN ? IS NOT NULL AND br.trace_signature = ? THEN 1.0
-                                   WHEN ? IS NOT NULL AND br.exception_type = ? THEN 0.5
+                                   WHEN CAST(? AS VARCHAR) IS NOT NULL AND br.trace_signature = ? THEN 1.0
+                                   WHEN CAST(? AS VARCHAR) IS NOT NULL AND br.exception_type = ? THEN 0.5
                                    ELSE 0.0
                                END AS signal_score
                         FROM bug_record br
@@ -83,14 +83,14 @@ public class JdbcSearchStore implements SearchStore {
                             LIMIT 1
                         ) c ON TRUE
                         WHERE br.tenant_id = ?
-                          AND (? IS NULL OR r.full_name = ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR r.full_name = ?)
                           AND (? OR EXISTS (
                               SELECT 1 FROM user_repo_access ura
                               WHERE ura.user_id = ? AND ura.repo_id = br.repo_id
                           ))
-                          AND (? IS NULL OR br.id <> ?)
-                          AND (? IS NULL OR f.commit_sha <> ?)
-                          AND ((? IS NOT NULL AND br.trace_signature = ?) OR (? IS NOT NULL AND br.exception_type = ?))
+                          AND (CAST(? AS BIGINT) IS NULL OR br.id <> ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR f.commit_sha <> ?)
+                          AND ((CAST(? AS VARCHAR) IS NOT NULL AND br.trace_signature = ?) OR (CAST(? AS VARCHAR) IS NOT NULL AND br.exception_type = ?))
                         ORDER BY signal_score DESC, f.link_confidence DESC, br.id DESC
                         LIMIT ?
                         """,
@@ -136,13 +136,13 @@ public class JdbcSearchStore implements SearchStore {
                         JOIN repo r ON r.id = c.repo_id
                         JOIN fix f ON f.id = c.fix_id
                         WHERE c.tenant_id = ?
-                          AND (? IS NULL OR r.full_name = ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR r.full_name = ?)
                           AND (? OR EXISTS (
                               SELECT 1 FROM user_repo_access ura
                               WHERE ura.user_id = ? AND ura.repo_id = c.repo_id
                           ))
-                          AND (? IS NULL OR br.id <> ?)
-                          AND (? IS NULL OR f.commit_sha <> ?)
+                          AND (CAST(? AS BIGINT) IS NULL OR br.id <> ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR f.commit_sha <> ?)
                           AND c.content_tsv @@ to_tsquery('english', ?)
                         ORDER BY signal_score DESC, f.link_confidence DESC
                         LIMIT ?
@@ -191,13 +191,13 @@ public class JdbcSearchStore implements SearchStore {
                         JOIN fix f ON f.id = c.fix_id
                         WHERE c.tenant_id = ?
                           AND c.embedding IS NOT NULL
-                          AND (? IS NULL OR r.full_name = ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR r.full_name = ?)
                           AND (? OR EXISTS (
                               SELECT 1 FROM user_repo_access ura
                               WHERE ura.user_id = ? AND ura.repo_id = c.repo_id
                           ))
-                          AND (? IS NULL OR br.id <> ?)
-                          AND (? IS NULL OR f.commit_sha <> ?)
+                          AND (CAST(? AS BIGINT) IS NULL OR br.id <> ?)
+                          AND (CAST(? AS VARCHAR) IS NULL OR f.commit_sha <> ?)
                         ORDER BY c.embedding <=> CAST(? AS vector) ASC
                         LIMIT ?
                         """,
